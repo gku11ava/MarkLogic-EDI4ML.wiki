@@ -1,6 +1,11 @@
 # edi-parser-commons.xqy
 This module contains constants and shared functions used to parse EDI documents into XML and back.
 
+## Debugging
+The edi-parser-commons library produces debug output via trace events at 2 different levels:
+* edi-parser-util - tracks when each edi-parser-commons function is called
+* edi-parser-util-detail - tracks the parameters passed into the called function
+
 ## Dependancies
 None
 
@@ -35,6 +40,12 @@ A sequence of 1 or more tokens extracted from the provided string
 
 # edi-parser-xml.xqy
 This module contains functions used to convert an EDI x12 document to XML format or XML into EDI x12.
+
+## Debugging
+The edi-parser-xml produces debug output via trace events at 3 different levels:
+* edi-parser-xml - tracks when each edi-parser-xml function gets called
+* edi-parser-xml-detail - provides the parameters that are provided when a function is called
+* edi-parser-xml-document - provides any input/output documents to a function (EDI or XML)
 
 ## Dependancies
 edi-parser-commons.xqy
