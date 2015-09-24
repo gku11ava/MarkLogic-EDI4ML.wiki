@@ -20,38 +20,65 @@ A component can be divided into sub-components.  These are represented by sub-co
     <delimiter type="segment">~</delimiter>
     <delimiter type="component">:</delimiter>
   </delimiters>
-  <segments count="10">
-    <!-- Content from EDI X12 document is broken down here -->
-    <segment index="1">
-      <!-- index is the position of the segment in the original EDI document -->
-      <segment-identifier>ISA</segment-identifier>
-      <ex:fields count="16">
-        <!-- The individual fields that make up a segment go here.
-             Empty fields are included as blanks. 
-             Each field has an index attribute which is the position
-               of the field within the segment.  -->
-        <field index="1">00</field>
-        <field index="2">  </field>
-        <field index="3">
-          <!-- Fields may be broken down into components or repeating elements.
-               Like fields each component has an index that indicates its position in the field.
-               Empty components are included as blanks -->
-          <components count="3">
-            <component index="1">abcd</component>
-            <component index="2">  </component>
-            <component index="3">
-              <!-- Components can be broken down into sub-components.
-                   These behave like components and fields. -->
-              <sub-components count="1">
-                <sub-component index="1">xyz</sub-component>
-              </sub-components>
-            </component>
-          </components>
-        </field>
-        ....
-      </fields>          
-    </segment>
-    ....
-  </segments>
+  <interchanges count="1">
+    <interchange start-index="1" end-index="10">
+      <!-- There is one interchange for each ISA/IEA pair in the
+           EDI document.  
+           start-index is the position of the ISA segment
+           end-index is the position of the IEA segment -->             
+      <control-number>12345</control-number>
+      <control-version>123</control-version>
+      <authorization>
+        <qualifier>00</qualifier>
+        <information> </information>
+      </authorization>
+      <security>
+        <qualifier>00</qualifier>
+        <information> </information>
+      </security>
+      <sender>
+        <qualifier>00</qualifier>
+        <identifier> </identifier>
+      </sender>
+      <receiver>
+        <qualifier>00</qualifier>
+        <information> </information>
+      </receiver>
+      <interchange-date>150101</interchange-date>
+      <interchange-time>1335</interchange-time>
+      <standard-identifier>^</standard-identifier>
+      <acknowledgement-required>0</acknowledgement-required>
+      <usage-indicator>P</usage-indicator>
+      <component-separator>:</component-separator>
+      <functional-groups count="1">
+        <!-- functional groups contained in the interchange.
+             These are the GS/GE pairs -->
+        <functional-group start-index="2" end-index="9">
+          <control-number>1</control-number>
+          <functional-code>FA</functional-code>
+          <application-sender>12345</application-sender>
+          <application-receiver>abcdef</application-receiver>
+          <date-format>20150101</dateformat>
+          <time-format>13350701</time-format>
+          <responsible-agency-code>X</responsible-agency-code>
+          <document-identifier>9876</document-identifier>
+          <transaction-sets count="1">
+            <!-- a functional group may contain 1 or more transaction sets.
+                 each set corresponds to a ST/SE pair -->
+            <transaction-set start-index="3" end-index="8">
+              <id>123</id>
+              <control-number>12345</control-number>
+              <document-identifier>abcd</document-identifier>
+              <segments count="4">
+                <!-- Segments contained within the transaction set.
+                     These follow the same pattern as the segments
+                     in the generic document above -->
+              </segments>
+            </transaction-set>
+          </transaction-sets>
+        </functional-group>
+      </functional-groups>
+    </interchange>
+  </interchanges>
 </edi-document>
 ```
