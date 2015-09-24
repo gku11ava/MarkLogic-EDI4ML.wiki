@@ -50,51 +50,7 @@ $parse-headers - Applies parsing for Interchange, Functional Groups and Transact
 `$xml - The root edi-document element and its children`
 ###Returns: 
 `EDI ASC X12 formatted text`
-## Generic EDI XML format
-The basic EDI XML format.
-```
-<edi-document xmlns="http://edi4ml/edi/xml#>
-  <delimiters>
-    <!-- Delimiters used to parse/build the EDI X12 document -->
-    <delimiter type="field">*</delimiter>
-    <delimiter type="segment">~</delimiter>
-    <delimiter type="component">:</delimiter>
-  </delimiters>
-  <segments count="10">
-    <!-- Content from EDI X12 document is broken down here -->
-    <segment index="1">
-      <!-- index is the position of the segment in the original EDI document -->
-      <segment-identifier>ISA</segment-identifier>
-      <ex:fields count="16">
-        <!-- The individual fields that make up a segment go here.
-             Empty fields are included as blanks. 
-             Each field has an index attribute which is the position
-               of the field within the segment.  -->
-        <field index="1">00</field>
-        <field index="2">  </field>
-        <field index="3">
-          <!-- Fields may be broken down into components or repeating elements.
-               Like fields each component has an index that indicates its position in the field.
-               Empty components are included as blanks -->
-          <components count="3">
-            <component index="1">abcd</component>
-            <component index="2">  </component>
-            <component index="3">
-              <!-- Components can be broken down into sub-components.
-                   These behave like components and fields. -->
-              <sub-components count="1">
-                <sub-component index="1">xyz</sub-component>
-              </sub-components>
-            </component>
-          </components>
-        </field>
-        ....
-      </fields>          
-    </segment>
-    ....
-  </segments>
-</edi-document>
-```
+
 ## Parsed EDI XML format
 Similar to the basic EDI format, this includes special handling for the interchange, functional group and transaction set elements common in all EDI X12 documents.
 The standard segment/field/component/sub-component constructs exist within each transaction set.
