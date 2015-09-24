@@ -30,8 +30,11 @@ Creates a map defining the different delimiters used to parse or build an EDI do
 **Parameters**
 
 segment - the delimiter that will be used to separate segments in the EDI document.  Defaults to ~
+
 field - the delimiter that will be used to separate fields in an EDI document.  Defaults to *
+
 component - the delimiter that will be used to separate components in an EDI document.  Defaults to :
+
 sub-component - the delimiter that will be used to separate sub-components in an EDI document.  Not used by default.
 
 **Returns**
