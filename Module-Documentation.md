@@ -71,6 +71,10 @@ http://edi4ml/edi/parser/xml
 ### epx:edi-to-xml($document, $segment, $field, $component, $sub-component, $parse-headers)
 desc
 
+Additional output can be added to the XML document for debugging purposes by setting the EDI-PARSER-DEBUG server field value to true.  This will:
+* Include the original segment text for each segment
+* Include any errors/warnings encountered during the conversion
+
 **Parameters**
 
 params
