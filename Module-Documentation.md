@@ -69,7 +69,7 @@ http://edi4ml/edi/parser/xml
 
 ## Functions
 ### epx:edi-to-xml($document, $segment, $field, $component, $sub-component, $parse-headers)
-desc
+Convert the provided EDI X12 document into an XML document using the provided delimiters.
 
 Additional output can be added to the XML document for debugging purposes by setting the EDI-PARSER-DEBUG server field value to true.  This will:
 * Include the original segment text for each segment
@@ -77,19 +77,29 @@ Additional output can be added to the XML document for debugging purposes by set
 
 **Parameters**
 
-params
+document - the EDI X12 document to parse
+
+segment - the segment delimiter.  Defaults to ~
+
+field - the field delimiter.  Defaults to *
+
+component - the component delimiter.  Defaults to :
+
+sub-component - the sub-component delimiter. Not used by default
+
+parse-headers - If true, applies additional parsing for interchange, functional groups and transaction sets
 
 **Returns**
 
-return
+An edi-document element
 
 ### epx:xml-to-edi($xml)
-desc
+Converts the provided edi-document element into an EDI X12 document
 
 **Parameters**
 
-params
+xml - the edi-document element to convert
 
 **Returns**
 
-return
+An EDI X12 representation of the provided edi-document XML
