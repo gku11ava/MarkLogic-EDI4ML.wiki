@@ -12,7 +12,7 @@ Each segment field has a corresponding field element.  Like the segment element,
 A field can be divided into components or repeating elements.  These are represented by component elements under a components element in the field.  Like the segment and field elements, the component element contains an index attribute that identifies the position of the component within the field.  Empty components are represented by a blank or empty component element.
 
 A component can be divided into sub-components.  These are represented by sub-component elements under a sub-components element in the component.  Like the segment, field and component elements, the sub-component element contains an index attribute that identifies the position of the sub-component within the component.  Empty sub-components are represented by a blank or empty sub-component element.
-`
+```
 <edi-document xmlns="http://edi4ml/edi/xml#>
   <delimiters>
     <!-- Delimiters used to parse/build the EDI X12 document -->
@@ -54,4 +54,4 @@ A component can be divided into sub-components.  These are represented by sub-co
     ....
   </segments>
 </edi-document>
-`
+```
