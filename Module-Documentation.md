@@ -1,9 +1,10 @@
 # edi-parser-commons.xqy
 This module contains constants and shared functions used to parse EDI documents into XML and back.
 
-It is used by the edi-parser-xml.xqy library module.
+## Dependancies
+None
 
-Module Namespace
+## Module Namespace
 http://edi4ml/edi/parser/commons
 
 ## Functions
@@ -31,3 +32,26 @@ string - the string that will be tokenized
 delimiter - the delimiter that will be used to tokenize the string
 **Returns**
 A sequence of 1 or more tokens extracted from the provided string
+
+# edi-parser-xml.xqy
+This module contains functions used to convert an EDI x12 document to XML format or XML into EDI x12.
+
+## Dependancies
+edi-parser-commons.xqy
+
+## Module Namespace
+http://edi4ml/edi/parser/xml
+
+## Functions
+### epx:edi-to-xml($document, $segment, $field, $component, $sub-component, $parse-headers)
+desc
+**Parameters**
+params
+**Returns**
+return
+### epx:xml-to-edi($xml)
+desc
+**Parameters**
+params
+**Returns**
+return
