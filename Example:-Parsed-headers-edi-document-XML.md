@@ -2,16 +2,13 @@ The EDI XML format produced by the epx:edi-to-xml function with parsing for the 
 
 The delimiters section lists the delimiters that were used to parse the original document and these same delimiters will be reused to rebuild the X12 document.
 
-Each segment in the X12 document is contained in the segments element by a corresponding segment element.
-The segment element contains an index attribute which is the position or line number of the segment where 1 represents the first line.
+The interchanges element contains all of the ISA/IEA segment pairs (typically 1) in the EDI document.   Each pair is represented by an interchange element.  The interchange element contains start-index and end-index attributes that identify the position of the ISA (start-index) segment and the position of the IEA (end-index) segment in the EDI document.  The fields in the interchange segments are represented by context-specific element names.
 
-Inside each segment is a segment identifier and a fields element that stores all of the fields that make up the segment.
+Each interchange may contain one or more functional groups under the functional-groups element.  Each functional-group represents a GS/GE segment pair nested within the paired ISA/IEA segments and as represented by a functional-group element.  The functional-group element contains start-index and end-index attributes that identify the position of the GS (start-index) segment and the position of the GE (end-index) segment in the EDI document.  The fields in the functional group elements are represented by context-specific element names.
 
-Each segment field has a corresponding field element.  Like the segment element, each field element contains an index attribute that identifies the position of the field within the segment, not including the segment identifier, where 1 represents the first segment.  Empty fields are represented by a blank or empty field element.
+Each functional-group may contain one or more transaction sets under the transaction-sets element.  Each transaction-set represents a ST/SE segment pair nested within the paired GS/GE segments and is represented by a transaction-set element.  The transaction-set element contains start-index and end-index attributes that identify the position of the ST (start-index) and SE (end-index) segment in the EDI document.  The fields in the transaction set segments are represented by context specific element names.
 
-A field can be divided into components or repeating elements.  These are represented by component elements under a components element in the field.  Like the segment and field elements, the component element contains an index attribute that identifies the position of the component within the field.  Empty components are represented by a blank or empty component element.
-
-A component can be divided into sub-components.  These are represented by sub-component elements under a sub-components element in the component.  Like the segment, field and component elements, the sub-component element contains an index attribute that identifies the position of the sub-component within the component.  Empty sub-components are represented by a blank or empty sub-component element.
+Segments contained within a transaction set are stored in the segments element for each transaction set.  Each segment is represented by a segment element that follows the same structure found in the generic XML document.
 ```
 <edi-document xmlns="http://edi4ml/edi/xml#>
   <delimiters>
