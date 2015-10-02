@@ -1,7 +1,7 @@
 # EDI4ML
 EDI4ML is a set of custom XQuery libraries that can be used to parse an EDI ASC X12 document into a generic XML structure for storage and manipulation in MarkLogic and then convert the XML back into an EDI ASC X12 document.
 
-The converted XML is quite generic and with nested elements that correspond to the EDI segment, field, component and sub-component constructs.  Once an EDI document has been converted to this generic XML structure, an XSL transform can be applied to build a context sensitive XML structure that adds meaning to the individual segments, fields, components and sub-components specific to a particular EDI format.
+The converted XML is quite generic and with nested elements that correspond to the EDI segment, field, component and sub-component constructs.  Once an EDI document has been converted to this generic XML structure, it can be further manipulated within MarkLogic using XPath/XQuery/XSLT or by the consuming application into a format with context specific for the particular EDI message type.
 
 EDI4ML consists of 2 parts:
 * a standalone set of library modules in src/modules/edi-parser 
